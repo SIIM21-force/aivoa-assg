@@ -50,10 +50,19 @@ def chat_with_agent(request: ChatRequest):
         for msg in reversed(response_state["messages"]):
             if isinstance(msg, AIMessage) and getattr(msg, 'tool_calls', None):
                 for tc in msg.tool_calls:
+                    # Capture data from log or edit tools
                     if tc["name"] in ["log_interaction", "edit_interaction"]:
                         for k, v in tc["args"].items():
                             if v is not None and k not in form_update:
                                 form_update[k] = v
+                        found_tool = True
+                    # SPECIAL CASE: Also capture from schedule_follow_up
+                    elif tc["name"] == "schedule_follow_up":
+                        reason = tc["args"].get("reason", "")
+                        date = tc["args"].get("date", "")
+                        followup_text = f"Follow-up: {reason} on {date}"
+                        if "followups" not in form_update or not form_update["followups"]:
+                            form_update["followups"] = followup_text
                         found_tool = True
             if found_tool:
                 break # Break only after finding the actual target tool

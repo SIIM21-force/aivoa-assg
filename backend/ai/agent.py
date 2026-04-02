@@ -27,7 +27,15 @@ def build_graph():
 
     # Define the core AI decision node
     def chatbot(state: AgentState):
-        return {"messages": [llm_with_tools.invoke(state["messages"])]}
+        system_message = (
+            "You are an AI assistant for a life-sciences CRM. "
+            "Your goal is to extract interaction details and populate the CRM form. "
+            "When a user mentions a follow-up action or a future meeting, ensure you include it in the 'followups' field "
+            "of the 'log_interaction' or 'edit_interaction' tools. "
+            "Be concise and professional."
+        )
+        messages = [{"role": "system", "content": system_message}] + list(state["messages"])
+        return {"messages": [llm_with_tools.invoke(messages)]}
 
     # Initialize the graph
     graph_builder = StateGraph(AgentState)
