@@ -9,7 +9,7 @@ from routers import hcp, chat
 # Create all database tables based on models
 models.Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Avimo CRM API")
+app = FastAPI(title="Aivoa CRM API")
 
 # Allow CORS for the local React frontend
 app.add_middleware(
@@ -25,4 +25,4 @@ app.include_router(chat.router)
 
 @app.get("/")
 def read_root():
-    return {"message": "Welcome to Avimo CRM API"}
+    return {"message": "Welcome to Aivoa CRM API"}

@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   selectedHcpId: null,
   chatHistory: [
-    { role: 'agent', content: 'Hello! I am your Avimo CRM Agent powered by Groq. How can I help you log an interaction today?' }
+    { role: 'agent', content: 'Hello! I am your Aivoa CRM Agent powered by Groq. How can I help you log an interaction today?' }
   ],
   isAgentTyping: false
 };
