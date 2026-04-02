@@ -1,0 +1,24 @@
+# Environments
+.env
+
+# Project specific files
+implementation_plan.md
+extract.py
+*.pdf
+Round 1  (2).pdf
+data-1775069822898.txt
+pdf_text.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+
+# Node
+node_modules/
+dist/
+build/
+.npm
